@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Beheer | Barber Hudai</title>
+  <link rel="icon" type="image/png" href="../favicon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css?v=7">
+  <style>
+    body { min-height: 100vh; }
+    .wrap { width: min(860px, 100% - 24px); margin: 0 auto; padding: 24px 0 64px; }
+    .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+    .top .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; font-weight: 700; line-height: 1.2; }
+    .top .logo img { width: 38px; height: 38px; border-radius: 50%; }
+    section.tab { padding: 0; }
+    .top small { color: var(--grijs); display: block; font-weight: 500; }
+    .linkknop { border: 0; background: none; color: var(--grijs); cursor: pointer; font: inherit; font-size: .9rem; text-decoration: underline; }
+    .paneel { background: var(--kaart); border: 1px solid var(--rand); border-radius: 12px; padding: 20px; margin-bottom: 16px; }
+    .paneel h2 { font-size: 1.15rem; margin-bottom: 14px; }
+    .tabs { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 16px; }
+    .tabs button { flex: 0 0 auto; padding: 9px 16px; border: 1px solid var(--rand); border-radius: 999px; background: var(--kaart); font: inherit; font-weight: 600; font-size: .9rem; cursor: pointer; color: inherit; }
+    .tabs button.actief { background: var(--zwart); color: #fff; border-color: var(--zwart); }
+    label.veld { display: grid; gap: 4px; font-size: .82rem; font-weight: 600; }
+    input, select, textarea { padding: 10px 12px; border: 1px solid var(--rand); border-radius: 8px; background: #fff; font: inherit; font-size: .95rem; color: inherit; width: 100%; }
+    .rij { display: grid; gap: 10px; }
+    .melding-ok, .melding-fout { padding: 10px 14px; border-radius: 8px; font-size: .9rem; margin-bottom: 12px; }
+    .melding-ok { background: #dcfce7; color: #166534; }
+    .melding-fout { background: #fee2e2; color: #991b1b; }
+    .login { max-width: 380px; margin: 12vh auto 0; }
+    .login img { width: 72px; height: 72px; margin: 0 auto 16px; }
+    .login h1 { text-align: center; font-size: 1.4rem; margin-bottom: 18px; }
+
+    /* Afspraken */
+    .samenvat { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+    .stat { background: #fff; border: 1px solid var(--rand); border-radius: 12px; padding: 12px 14px; }
+    .stat b { display: block; font-size: 1.5rem; line-height: 1.1; }
+    .stat span { font-size: .78rem; color: var(--grijs); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
+    .stat small { display: block; font-size: .85rem; color: var(--grijs); margin-top: 2px; }
+    .volgende { background: var(--zwart); color: #fff; border-radius: 12px; padding: 14px 16px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .volgende span { font-size: .75rem; text-transform: uppercase; letter-spacing: .1em; opacity: .7; font-weight: 700; }
+    .volgende b { display: block; font-size: 1.05rem; margin-top: 2px; }
+    .volgende em { font-style: normal; font-size: .85rem; opacity: .8; white-space: nowrap; }
+    .dagen { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; scrollbar-width: thin; }
+    .dag { flex: 0 0 auto; min-width: 66px; border: 1px solid var(--rand); background: #fff; border-radius: 12px; padding: 8px 10px; text-align: center; cursor: pointer; font: inherit; color: inherit; line-height: 1.2; }
+    .dag small { display: block; font-size: .7rem; color: var(--grijs); text-transform: uppercase; font-weight: 700; letter-spacing: .05em; }
+    .dag b { display: block; font-size: 1.1rem; }
+    .dag i { display: inline-block; font-style: normal; font-size: .7rem; font-weight: 700; margin-top: 3px; padding: 1px 7px; border-radius: 999px; background: var(--achtergrond); color: var(--grijs); }
+    .dag i.vol { background: var(--zwart); color: #fff; }
+    .dag.actief { background: var(--zwart); color: #fff; border-color: var(--zwart); }
+    .dag.actief small { color: #bbb; }
+    .dag.actief i { background: #fff; color: var(--zwart); }
+    .dag.dicht { opacity: .5; }
+    .lijstkop { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin: 4px 0 10px; }
+    .lijstkop h2 { margin: 0; font-size: 1.1rem; }
+    .lijstkop .som { font-size: .88rem; color: var(--grijs); }
+    .hulpbalk { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+    .hulpbalk input[type=search] { flex: 1 1 200px; }
+    .hulpbalk label { display: flex; gap: 6px; align-items: center; font-size: .85rem; color: var(--grijs); white-space: nowrap; }
+    .hulpbalk label input { width: auto; }
+    .afspraak { display: grid; grid-template-columns: 70px 1fr; gap: 14px; padding: 14px; border: 1px solid var(--rand); border-left: 4px solid var(--zwart); border-radius: 12px; background: #fff; margin-bottom: 10px; }
+    .afspraak .uur { font-weight: 800; font-size: 1.2rem; line-height: 1.1; }
+    .afspraak .uur small { display: block; font-weight: 500; font-size: .78rem; color: var(--grijs); margin-top: 3px; }
+    .afspraak .wie { font-weight: 700; font-size: 1.02rem; }
+    .afspraak .wat { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 4px; font-size: .88rem; }
+    .label { display: inline-block; padding: 2px 9px; border-radius: 999px; background: var(--achtergrond); border: 1px solid var(--rand); font-size: .78rem; font-weight: 600; }
+    .label.nu { background: #dcfce7; border-color: #86efac; color: #166534; }
+    .label.weg { background: #fee2e2; border-color: #fca5a5; color: #991b1b; }
+    .afspraak .opm { margin-top: 8px; font-size: .88rem; background: var(--achtergrond); border-radius: 8px; padding: 7px 10px; }
+    .afspraak .acties { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+    .afspraak .acties .knop { padding: 7px 12px; font-size: .8rem; }
+    .afspraak.voorbij { opacity: .5; border-left-color: var(--rand); }
+    .afspraak.bezig { border-left-color: #16a34a; box-shadow: 0 0 0 2px #bbf7d0; }
+    .afspraak.geannuleerd { opacity: .5; border-left-color: #fca5a5; }
+    .afspraak.geannuleerd .wie { text-decoration: line-through; }
+    .dagkop { font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--grijs); margin: 18px 0 8px; }
+    .dagkop:first-child { margin-top: 0; }
+    .klein { padding: 7px 12px; font-size: .8rem; }
+    .knop.rood { background: transparent; color: #b91c1c; border-color: #fca5a5; }
+    .knop.rood:hover { background: #fee2e2; }
+    .knop.grijs { background: transparent; color: var(--tekst); border-color: var(--rand); }
+    .leeg { color: var(--grijs); text-align: center; padding: 28px 0; }
+    .acties-boven { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .acties-boven details { flex: 1 1 260px; }
+    .acties-boven details[open] { flex-basis: 100%; }
+    .acties-boven summary { list-style: none; cursor: pointer; }
+    .acties-boven summary::-webkit-details-marker { display: none; }
+    .acties-boven form { margin-top: 12px; background: #fff; border: 1px solid var(--rand); border-radius: 12px; padding: 14px; }
+    .knop.blok-knop { background: #fff; color: #991b1b; border-color: #fca5a5; }
+    .snel { display: flex; gap: 6px; flex-wrap: wrap; }
+    .snel button { padding: 8px 12px; border: 1px solid var(--rand); border-radius: 999px; background: var(--achtergrond); font: inherit; font-size: .85rem; font-weight: 600; cursor: pointer; color: inherit; }
+    .snel button:hover { border-color: var(--zwart); }
+    .afspraak.blok { border-left-color: #991b1b; background: repeating-linear-gradient(135deg, #fff, #fff 10px, #fdf2f2 10px, #fdf2f2 20px); }
+    .afspraak.blok .wie { color: #991b1b; }
+    @media (max-width: 560px) {
+      .samenvat { gap: 6px; }
+      .stat { padding: 10px; }
+      .stat b { font-size: 1.25rem; }
+      .afspraak { grid-template-columns: 56px 1fr; gap: 10px; padding: 12px; }
+    }
+
+    /* Diensten */
+    .dienst-rij { display: grid; grid-template-columns: 1fr 90px 90px 60px auto; gap: 8px; align-items: end; padding: 10px 0; border-top: 1px solid var(--rand); }
+    .dienst-rij .aan { display: flex; align-items: center; gap: 6px; font-size: .8rem; padding-bottom: 10px; }
+    .dienst-rij .aan input { width: auto; }
+    @media (max-width: 640px) {
+      .dienst-rij { grid-template-columns: 1fr 1fr 1fr; }
+      .dienst-rij .naamveld { grid-column: 1 / -1; }
+    }
+
+    /* Uren */
+    .uur-rij { display: grid; grid-template-columns: 100px 1fr 1fr auto; gap: 8px; align-items: center; padding: 8px 0; border-top: 1px solid var(--rand); }
+    .uur-rij .dicht { display: flex; gap: 6px; align-items: center; font-size: .85rem; }
+    .uur-rij .dicht input { width: auto; }
+    @media (max-width: 480px) { .uur-rij { grid-template-columns: 1fr 1fr; } }
+
+    .twee { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .schakel { display: flex; gap: 8px; align-items: center; font-weight: 600; font-size: .92rem; }
+    .schakel input { width: auto; }
+    .acties { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <!-- Geen configuratie -->
+    <div id="v-config" class="paneel login" hidden>
+      <h1>Nog niet gekoppeld</h1>
+      <p>Vul eerst <code>supabaseUrl</code> en <code>supabaseAnonKey</code> in <code>config.js</code> in.</p>
+    </div>
+
+    <!-- Inloggen -->
+    <form id="v-login" class="paneel login rij" hidden>
+      <img src="../logo-rond.png" alt="">
+      <h1>Beheer Barber Hudai</h1>
+      <div id="login-fout" class="melding-fout" hidden></div>
+      <label class="veld">E-mail<input id="l-email" type="email" required autocomplete="username"></label>
+      <label class="veld">Wachtwoord<input id="l-ww" type="password" required autocomplete="current-password"></label>
+      <button class="knop" type="submit">Inloggen</button>
+    </form>
+
+    <!-- Paneel -->
+    <div id="v-app" hidden>
+      <div class="top">
+        <a class="logo" href="../" target="_blank"><img src="../logo-rond.png" alt=""><span>Barber Hudai<small>Beheer</small></span></a>
+        <button id="uitloggen" class="linkknop" type="button">Uitloggen</button>
+      </div>
+
+      <div id="melding-app" hidden></div>
+
+      <div class="tabs" role="tablist">
+        <button type="button" data-tab="afspraken" class="actief">Afspraken</button>
+        <button type="button" data-tab="diensten">Diensten &amp; prijzen</button>
+        <button type="button" data-tab="uren">Openingsuren</button>
+        <button type="button" data-tab="instellingen">Vakantie &amp; melding</button>
+      </div>
+
+      <section class="tab" data-tab="afspraken">
+        <div class="samenvat">
+          <div class="stat"><span>Vandaag</span><b id="s-vandaag">–</b><small id="s-vandaag-euro"></small></div>
+          <div class="stat"><span>Morgen</span><b id="s-morgen">–</b><small id="s-morgen-euro"></small></div>
+          <div class="stat"><span>7 dagen</span><b id="s-week">–</b><small id="s-week-euro"></small></div>
+        </div>
+        <div class="volgende" id="volgende" hidden></div>
+
+        <div class="paneel">
+          <div class="acties-boven">
+            <details id="nieuw-details">
+              <summary class="knop">+ Afspraak toevoegen</summary>
+              <form id="nieuwe-afspraak" class="rij" style="margin-top:14px">
+                <label class="veld">Dienst<select id="n-dienst" required></select></label>
+                <div class="twee">
+                  <label class="veld">Datum<input id="n-datum" type="date" required></label>
+                  <label class="veld">Uur<input id="n-tijd" type="time" step="300" required></label>
+                </div>
+                <div class="twee">
+                  <label class="veld">Naam<input id="n-naam" required></label>
+                  <label class="veld">Telefoon<input id="n-tel" type="tel" required></label>
+                </div>
+                <label class="veld">Opmerking (optioneel)<input id="n-opm"></label>
+                <div><button class="knop" type="submit">Toevoegen</button></div>
+              </form>
+            </details>
+            <details id="blok-details">
+              <summary class="knop blok-knop">⛔ Tijd blokkeren</summary>
+              <form id="blok-form" class="rij">
+                <div class="snel" aria-label="Snel kiezen">
+                  <button type="button" data-snel="60">Komend uur</button>
+                  <button type="button" data-snel="120">Komende 2 uur</button>
+                  <button type="button" data-snel="rest">Rest van vandaag</button>
+                  <button type="button" data-snel="dag">Hele dag</button>
+                </div>
+                <label class="veld">Datum<input id="b-datum" type="date" required></label>
+                <div class="twee">
+                  <label class="veld">Van<input id="b-van" type="time" step="300" required></label>
+                  <label class="veld">Tot<input id="b-tot" type="time" step="300" required></label>
+                </div>
+                <label class="veld">Reden (alleen voor jou zichtbaar)<input id="b-reden" placeholder="bv. Dokter, pauze, privé"></label>
+                <div><button class="knop" type="submit">Blokkeren</button></div>
+                <p style="margin:0;font-size:.82rem;color:var(--grijs)">Klanten kunnen in deze periode niet online boeken. Bestaande afspraken blijven staan.</p>
+              </form>
+            </details>
+          </div>
+          <div class="dagen" id="dagen" role="tablist" aria-label="Kies een dag"></div>
+          <div class="hulpbalk">
+            <input type="search" id="zoek" placeholder="Zoek op naam of telefoon…" aria-label="Zoeken">
+            <label><input type="checkbox" id="toon-geannuleerd"> geannuleerd tonen</label>
+          </div>
+          <div class="lijstkop"><h2 id="lijst-titel">Vandaag</h2><span class="som" id="lijst-som"></span></div>
+          <div id="afspraken-lijst"><p class="leeg">Laden…</p></div>
+
+        </div>
+      </section>
+
+      <section class="tab paneel" data-tab="diensten" hidden>
+        <h2>Diensten &amp; prijzen</h2>
+        <div id="diensten-beheer"></div>
+        <div class="acties">
+          <button type="button" id="dienst-nieuw" class="knop grijs">+ Dienst toevoegen</button>
+          <button type="button" id="diensten-opslaan" class="knop">Opslaan</button>
+        </div>
+      </section>
+
+      <section class="tab paneel" data-tab="uren" hidden>
+        <h2>Openingsuren</h2>
+        <div id="uren-beheer"></div>
+        <div class="acties"><button type="button" id="uren-opslaan" class="knop">Opslaan</button></div>
+      </section>
+
+      <section class="tab paneel" data-tab="instellingen" hidden>
+        <h2>Vakantie &amp; melding</h2>
+        <div class="rij">
+          <label class="veld">Melding bovenaan de website <small style="font-weight:400;color:var(--grijs)">(leeg = geen melding)</small>
+            <input id="i-melding" maxlength="160" placeholder="bv. Van 1 t/m 15 augustus gesloten wegens vakantie">
+          </label>
+          <div class="twee">
+            <label class="veld">Gesloten van<input id="i-van" type="date"></label>
+            <label class="veld">Gesloten tot en met<input id="i-tot" type="date"></label>
+          </div>
+          <label class="schakel"><input id="i-boeken" type="checkbox"> Online boeken staat aan</label>
+          <div class="twee">
+            <label class="veld">Tijdslots om de … minuten<select id="i-stap"><option>10</option><option>15</option><option>20</option><option>30</option></select></label>
+            <label class="veld">Hoeveel dagen vooruit boeken<input id="i-dagen" type="number" min="1" max="365"></label>
+          </div>
+        </div>
+        <div class="acties"><button type="button" id="inst-opslaan" class="knop">Opslaan</button></div>
+      </section>
+
+      <section class="tab paneel" data-tab="instellingen" id="mail-paneel" hidden>
+        <h2>E-mail bij nieuwe boeking</h2>
+        <div class="rij">
+          <label class="veld">Stuur een melding naar
+            <input id="m-naar" type="email" placeholder="hudai@email.be">
+          </label>
+          <label class="schakel"><input id="m-klant" type="checkbox"> Ook een bevestiging naar de klant sturen</label>
+          <p style="font-size:.85rem">Klantbevestiging werkt pas met een eigen domeinnaam bij Resend. Zonder domein mag Resend alleen mailen naar het adres van het Resend-account.</p>
+        </div>
+        <div class="acties"><button type="button" id="mail-opslaan" class="knop">Opslaan</button></div>
+      </section>
+    </div>
+  </div>
+
+  <script src="../config.js?v=9"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="beheer.js?v=10"></script>
+</body>
+</html>
