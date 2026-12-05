@@ -9,6 +9,15 @@ window.SITE_CONFIG = {
   boekenAan: false,
   // Online boeken via Acuity (app van Hudai). Leeg = eigen boekingssysteem (Supabase) gebruiken.
   acuityUrl: "https://app.acuityscheduling.com/schedule.php?owner=40999514",
+  // Korte omschrijving onder elke dienst op de site. De naam moet precies gelijk zijn aan de dienst in /beheer.
+  omschrijvingen: {
+    "Herensnit": "Knippen en stylen van je haar, helemaal zoals jij het wil.",
+    "Baardsnit": "Baard trimmen en aflijnen met scheermes, of gladscheren met scheermes.",
+    "Herensnit + baardsnit": "Haar knippen en baard trimmen, contouren aflijnen met scheermes.",
+    "Herensnit + baardsnit + hot towel": "Haar knippen en baard trimmen, aflijnen met scheermes en afgewerkt met een warme handdoek.",
+    "Wenkbrauwen waxen": "Wenkbrauwen netjes in vorm gebracht met wax.",
+    "Kindersnit": "Een frisse coupe voor de kleine mannen."
+  },
   telefoon: "+32487763552",
   whatsapp: "32487763552",
   // Exacte link naar zijn Google-bedrijfsprofiel (bv. via "Delen" in Google Maps). Leeg = geen Google-knop.
